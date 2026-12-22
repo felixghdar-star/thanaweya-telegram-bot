@@ -1,0 +1,6 @@
+*.sh text eol=lf
+deploy/*.service text eol=lf
+deploy/*.timer text eol=lf
+deploy/logrotate-thanaweya text eol=lf
+*.py text eol=lf
+*.json text eol=lf

@@ -1,0 +1,12 @@
+[Unit]
+Description=Run Thanaweya cached PDF cleanup hourly
+
+[Timer]
+OnBootSec=10min
+OnUnitActiveSec=1h
+RandomizedDelaySec=2min
+Unit=thanaweya-bot-cleanup.service
+Persistent=true
+
+[Install]
+WantedBy=timers.target

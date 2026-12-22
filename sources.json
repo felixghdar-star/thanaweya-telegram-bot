@@ -1,0 +1,109 @@
+﻿{
+  "settings": {
+    "max_depth": 1,
+    "max_article_links_per_source": 15,
+    "max_new_items_per_source": 10,
+    "request_delay_seconds": 1.5,
+    "max_pdf_mb": 45
+  },
+  "sources": [
+    {
+      "name": "مقالة - RSS مذكرات PDF",
+      "url": "https://mqala.xyz/feed.xml",
+      "type": "rss",
+      "category": "مذكرات وامتحانات PDF",
+      "enabled": false,
+      "notes": "مُثبت عملياً: 200 application/rss+xml، 40 عنصراً؛ صفحات /materials/ تحتوي /download/<id>/go التي تُرجع application/pdf ببدأية %PDF- (مثال 820: 5.37MB). أُوقف مؤقتاً بطلب المستخدم: «متنزلش ملفات»."
+    },
+    {
+      "name": "مكتبة الوزارة - كتب الثانوي العام",
+      "url": "https://ellibrary.moe.gov.eg/books/Books-sec/books.json",
+      "type": "html_pdf",
+      "category": "الكتب الدراسية الرسمية",
+      "enabled": true,
+      "link_selector": "a[href]",
+      "pdf_only": true,
+      "notes": "مُثبت عملياً: 200 application/json، 96 كتاباً بروابط elearnningcontent.blob.core.windows.net تنتهي بـ .pdf؛ عيّنة arabic_1sec_t1.pdf = 10.2MB و%PDF-1.4. مدعوم باستخراج روابط JSON في bot.py. أُوقف مؤقتاً بطلب المستخدم: «متنزلش ملفات»."
+    },
+    {
+      "name": "مقالة - خريطة المواد (أرشيف)",
+      "url": "https://mqala.xyz/sitemap-materials.xml",
+      "type": "sitemap",
+      "category": "أرشيف المذكرات",
+      "enabled": false,
+      "notes": "مُثبت عملياً: 200 / 1655 رابطاً، ونفس مسار التحميل الحقيقي؛ معطّل لتفادي تكرار أرشيف RSS، فعّله عند الرغبة بسحب الأرشيف الكامل."
+    },
+    {
+      "name": "مكتبة الوزارة - صفحة الكتب",
+      "url": "https://ellibrary.moe.gov.eg/books/",
+      "type": "auto_discover",
+      "category": "الكتب الدراسية الرسمية",
+      "enabled": false,
+      "notes": "200 لكنها JS-only ولا RSS/Atom ولا sitemap ولا روابط PDF في HTML؛ الكتب تُحمّل من books.json (المصدر المفعّل أعلاه)."
+    },
+    {
+      "name": "منصة البث المباشر (تحويل)",
+      "url": "https://stream.moe.gov.eg/",
+      "type": "auto_discover",
+      "category": "منصات الوزارة",
+      "enabled": false,
+      "notes": "يُحوّل 302 إلى https://ellibrary.moe.gov.eg/ (نفس المكتبة الإلكترونية، مكرر ولا محتوى إضافي)."
+    },
+    {
+      "name": "Booxeller",
+      "url": "https://www.booxeller.net/",
+      "type": "auto_discover",
+      "category": "كتب الثانوية العامة",
+      "enabled": false,
+      "notes": "200 لكن JS-only SPA (React/Vue) بلا RSS أو sitemap أو روابط PDF عامة في HTML؛ يستخدم /api مع تسجيل دخول، فلا يمكن رصد ملفات منه."
+    },
+    {
+      "name": "شبابيك - الرئيسية",
+      "url": "https://www.shbabbek.com/",
+      "type": "auto_discover",
+      "category": "أخبار الثانوية العامة",
+      "enabled": false,
+      "notes": "200 مع sitemap.xml (6 خرائط / 60000 رابط) لكن 0 روابط PDF في الصفحة أو المقالات أو الخرائط؛ /feed يُرجع 404؛ لا ملفات قابلة للرصد."
+    },
+    {
+      "name": "Shbabbek Feed",
+      "url": "https://shbabbek.com/feed/",
+      "type": "rss",
+      "category": "أخبار الثانوية العامة",
+      "enabled": false,
+      "notes": "404 Not Found: الموقع لا يوفّر خلاصة RSS."
+    },
+    {
+      "name": "Thanwya.com Feed",
+      "url": "https://thanwya.com/feed/",
+      "type": "rss",
+      "category": "أخبار الثانوية العامة",
+      "enabled": false,
+      "notes": "الموقع أُغلق في 15 أبريل 2026؛ كل المسارات تُعيد صفحة إغلاق ثابتة (200 / 6122 بايت) بلا أي عناصر أو ملفات."
+    },
+    {
+      "name": "Thanwya - PDF",
+      "url": "https://thanwya.com/thanwya-pdf/",
+      "type": "html_pdf",
+      "category": "ملفات وملازم PDF",
+      "enabled": false,
+      "notes": "نفس صفحة الإغلاق؛ لا توجد روابط PDF."
+    },
+    {
+      "name": "Thanwya - Home",
+      "url": "https://thanwya.com/",
+      "type": "auto_discover",
+      "category": "نماذج وامتحانات",
+      "enabled": false,
+      "notes": "نفس صفحة الإغلاق؛ لا RSS ولا sitemap ولا ملفات."
+    },
+    {
+      "name": "نموذج خريطة موقع",
+      "url": "https://thanwya.com/sitemap.xml",
+      "type": "sitemap",
+      "category": "أرشيف المقالات",
+      "enabled": false,
+      "notes": "نفس صفحة الإغلاق (200 HTML بدل XML)؛ لا خريطة موقع."
+    }
+  ]
+}

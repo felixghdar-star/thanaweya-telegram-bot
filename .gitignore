@@ -1,0 +1,24 @@
+﻿# Secrets — never commit
+.env
+.env.*
+!.env.example
+*.zip
+thanaweya-telegram-bot.zip
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+
+# Local state / archives — transfer via scp, never commit
+data/*
+!data/.gitkeep
+data/downloads/*.pdf
+
+# Logs
+*.log
+
+# Windows helper
+run_bot.bat

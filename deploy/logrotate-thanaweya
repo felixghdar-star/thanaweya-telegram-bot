@@ -1,0 +1,11 @@
+/opt/thanaweya-bot/data/bot.log {
+    weekly
+    rotate 4
+    maxsize 20M
+    compress
+    delaycompress
+    missingok
+    notifempty
+    copytruncate
+    su ubuntu ubuntu
+}
